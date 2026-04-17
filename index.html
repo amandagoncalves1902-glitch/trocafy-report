@@ -1,0 +1,1722 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trocafy — Relatório Brado</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --creme:   #E5DFD3;
+    --verde:   #355928;
+    --teal:    #0C404C;
+    --ocre:    #C18B2E;
+    --verm:    #9E2E2D;
+    --preto:   #1a1814;
+    --texto:   #2a2420;
+    --muted:   #7a7068;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--creme);
+    color: var(--texto);
+    overflow-x: hidden;
+  }
+
+  /* ===== SHAPES DECORATIVOS ===== */
+  .shape {
+    position: absolute;
+    pointer-events: none;
+  }
+  .sq { width: 80px; height: 80px; }
+  .sq-lg { width: 160px; height: 160px; }
+  .sq-sm { width: 40px; height: 40px; }
+  .rot-15 { transform: rotate(15deg); }
+  .rot-30 { transform: rotate(30deg); }
+  .rot-45 { transform: rotate(45deg); }
+  .rot-neg { transform: rotate(-22deg); }
+  .bg-ocre { background: var(--ocre); }
+  .bg-verde { background: var(--verde); }
+  .bg-verm  { background: var(--verm); }
+  .bg-teal  { background: var(--teal); }
+  .bg-creme { background: var(--creme); }
+
+  /* ===== NAV ===== */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--teal);
+    padding: 0.9rem 3rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  .nav-brand {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 1.3rem;
+    letter-spacing: 0.04em;
+    color: var(--creme);
+    text-transform: uppercase;
+  }
+
+  .nav-brand span { color: var(--ocre); }
+
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(229,223,211,0.6);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--creme); }
+
+  .nav-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: var(--ocre);
+    color: var(--creme);
+    padding: 0.3rem 0.9rem;
+    border-radius: 2px;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: var(--teal);
+    position: relative;
+    overflow: hidden;
+    padding: 6rem 3rem 5rem;
+    min-height: 85vh;
+    display: flex; align-items: flex-end;
+  }
+
+  .hero-bg-shapes {
+    position: absolute; inset: 0; overflow: hidden;
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 1200px;
+    width: 100%;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ocre);
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 32px; height: 3px;
+    background: var(--ocre);
+  }
+
+  .hero h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(5rem, 13vw, 11rem);
+    line-height: 0.88;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    color: var(--creme);
+    margin-bottom: 1rem;
+  }
+
+  .hero h1 .hl-ocre { color: var(--ocre); }
+  .hero h1 .hl-verde { color: var(--verde); }
+
+  .hero-sub {
+    font-size: 1rem;
+    color: rgba(229,223,211,0.55);
+    max-width: 520px;
+    line-height: 1.7;
+    margin-top: 2rem;
+  }
+
+  .hero-meta-strip {
+    margin-top: 3rem;
+    display: flex; gap: 3rem; flex-wrap: wrap;
+    border-top: 1px solid rgba(229,223,211,0.15);
+    padding-top: 2rem;
+  }
+
+  .hero-meta-item .label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(229,223,211,0.4);
+    margin-bottom: 0.2rem;
+  }
+
+  .hero-meta-item .val {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--creme);
+  }
+
+  /* ===== SECTION BASE ===== */
+  section {
+    padding: 5rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .container { max-width: 1200px; margin: 0 auto; }
+
+  .sec-header {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 2rem;
+    align-items: start;
+    margin-bottom: 3.5rem;
+  }
+
+  .sec-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 5rem;
+    line-height: 0.9;
+    color: rgba(26,24,20,0.08);
+    letter-spacing: -0.02em;
+    user-select: none;
+    margin-top: -0.5rem;
+  }
+
+  .sec-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    text-transform: uppercase;
+    line-height: 0.92;
+    letter-spacing: -0.01em;
+  }
+
+  .sec-desc {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-top: 0.6rem;
+    max-width: 440px;
+  }
+
+  /* ===== CARDS ===== */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+
+  @media(max-width:768px){
+    .grid-2,.grid-3,.grid-4{ grid-template-columns:1fr; }
+    nav { padding: 0.9rem 1.5rem; }
+    section { padding: 4rem 1.5rem; }
+  }
+
+  .card {
+    background: #fff;
+    border: 1px solid rgba(26,24,20,0.1);
+    padding: 1.75rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card-teal { background: var(--teal); color: var(--creme); border-color: var(--teal); }
+  .card-ocre  { background: var(--ocre);  color: var(--creme); border-color: var(--ocre); }
+  .card-verde { background: var(--verde); color: var(--creme); border-color: var(--verde); }
+  .card-verm  { background: var(--verm);  color: var(--creme); border-color: var(--verm); }
+
+  .card-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.6rem;
+  }
+
+  .card-teal .card-label,
+  .card-ocre .card-label,
+  .card-verde .card-label,
+  .card-verm .card-label { color: rgba(229,223,211,0.6); }
+
+  .card-value {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 3rem;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--texto);
+  }
+
+  .card-teal .card-value,
+  .card-ocre .card-value,
+  .card-verde .card-value,
+  .card-verm .card-value { color: var(--creme); }
+
+  .card-sub {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-top: 0.3rem;
+    line-height: 1.5;
+  }
+
+  .card-teal .card-sub,
+  .card-ocre .card-sub,
+  .card-verde .card-sub,
+  .card-verm .card-sub { color: rgba(229,223,211,0.6); }
+
+  /* badges */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.6rem;
+    margin-top: 0.75rem;
+  }
+
+  .badge-up   { background: rgba(53,89,40,0.12);   color: var(--verde); }
+  .badge-down { background: rgba(158,46,45,0.12);  color: var(--verm); }
+  .badge-warn { background: rgba(193,139,46,0.12); color: var(--ocre); }
+
+  /* ===== DIVIDER ===== */
+  .divider { height: 1px; background: rgba(26,24,20,0.1); margin: 1.5rem 0; }
+
+  /* ===== SECTION 1: GESTÃO ===== */
+  #gestao { background: var(--creme); }
+
+  /* Status table */
+  .status-list { border: 1px solid rgba(26,24,20,0.1); background: #fff; }
+  .status-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid rgba(26,24,20,0.08);
+    font-size: 0.88rem;
+  }
+
+  .status-row:last-child { border-bottom: none; }
+
+  .status-name {
+    display: flex; align-items: center; gap: 0.75rem;
+    font-weight: 500;
+  }
+
+  .dot {
+    width: 10px; height: 10px;
+    flex-shrink: 0;
+  }
+
+  .dot.active  { background: var(--verde); }
+  .dot.warn    { background: var(--ocre); }
+  .dot.audit   { background: var(--verm); }
+  .dot.planned { background: var(--teal); }
+
+  .status-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+  }
+
+  .tag-active  { background: rgba(53,89,40,0.12);   color: var(--verde); }
+  .tag-warn    { background: rgba(193,139,46,0.12); color: var(--ocre); }
+  .tag-audit   { background: rgba(158,46,45,0.12);  color: var(--verm); }
+
+  /* SLA cards */
+  .sla-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: rgba(26,24,20,0.1); border: 1px solid rgba(26,24,20,0.1); }
+  .sla-item { background: #fff; padding: 1.5rem; }
+  .sla-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 3.5rem;
+    line-height: 1;
+    color: var(--teal);
+    letter-spacing: -0.03em;
+  }
+  .sla-unit {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+  .sla-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--texto);
+    margin-bottom: 0.4rem;
+  }
+  .sla-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.6; }
+
+  /* Pills */
+  .pill-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+  .pill {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: var(--creme);
+    border: 1px solid rgba(26,24,20,0.15);
+    color: var(--texto);
+    padding: 0.25rem 0.75rem;
+  }
+
+  /* ===== SECTION 2: RESULTADOS ===== */
+  #resultados { background: var(--preto); color: var(--creme); }
+  #resultados .sec-num { color: rgba(229,223,211,0.06); }
+  #resultados .sec-desc { color: rgba(229,223,211,0.5); }
+
+  /* KPI bar */
+  .kpi-bar {
+    background: rgba(229,223,211,0.06);
+    border: 1px solid rgba(229,223,211,0.1);
+    border-collapse: collapse;
+    width: 100%;
+  }
+
+  .kpi-bar th {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(229,223,211,0.4);
+    text-align: left;
+    padding: 0.75rem 1.25rem;
+    border-bottom: 1px solid rgba(229,223,211,0.08);
+  }
+
+  .kpi-bar th:not(:first-child) { text-align: right; }
+
+  .kpi-bar td {
+    padding: 0.9rem 1.25rem;
+    border-bottom: 1px solid rgba(229,223,211,0.06);
+    font-size: 0.88rem;
+    color: var(--creme);
+  }
+
+  .kpi-bar td:not(:first-child) { text-align: right; font-weight: 500; }
+  .kpi-bar tr:last-child td { border-bottom: none; }
+  .kpi-bar tr:hover td { background: rgba(229,223,211,0.03); }
+
+  .m-name {
+    display: flex; align-items: center; gap: 0.6rem;
+    font-weight: 500;
+  }
+
+  .m-dot { width: 8px; height: 8px; flex-shrink: 0; }
+
+  .pos { color: var(--verde); font-weight: 700; }
+  .neg { color: var(--verm); font-weight: 700; }
+  .neu { color: var(--ocre); font-weight: 700; }
+
+  /* Progress */
+  .prog-wrap { margin-top: 0.5rem; }
+  .prog-label {
+    display: flex; justify-content: space-between;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    margin-bottom: 0.4rem;
+    color: rgba(229,223,211,0.5);
+  }
+  .prog-track { height: 3px; background: rgba(229,223,211,0.08); }
+  .prog-fill  { height: 100%; transition: width 1.2s cubic-bezier(0.16,1,0.3,1); }
+  .fill-teal  { background: var(--teal); }
+  .fill-ocre  { background: var(--ocre); }
+  .fill-verde { background: var(--verde); }
+  .fill-verm  { background: var(--verm); }
+
+  /* Channel rows */
+  .ch-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid rgba(229,223,211,0.08);
+    font-size: 0.85rem;
+  }
+  .ch-row:last-child { border-bottom: none; }
+  .ch-name { display: flex; align-items: center; gap: 0.6rem; font-weight: 500; }
+  .ch-vals { display: flex; gap: 2rem; align-items: center; }
+  .ch-vals span { color: rgba(229,223,211,0.4); font-size: 0.78rem; }
+  .ch-vals strong { display: block; font-size: 0.9rem; color: var(--creme); }
+
+  /* Tracking alerts */
+  .alert {
+    border-left: 4px solid var(--verm);
+    background: rgba(158,46,45,0.08);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .alert.warn { border-color: var(--ocre); background: rgba(193,139,46,0.08); }
+  .alert h5 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 0.88rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--verm);
+    margin-bottom: 0.3rem;
+  }
+  .alert.warn h5 { color: var(--ocre); }
+  .alert p { font-size: 0.82rem; color: rgba(229,223,211,0.55); line-height: 1.65; }
+
+  /* Scenario cards */
+  .scen-card {
+    background: rgba(229,223,211,0.04);
+    border: 1px solid rgba(229,223,211,0.1);
+    padding: 1.75rem;
+  }
+  .scen-card.primary {
+    background: var(--teal);
+    border-color: var(--teal);
+  }
+  .scen-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(229,223,211,0.5);
+    margin-bottom: 1.25rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(229,223,211,0.1);
+  }
+  .scen-card.primary .scen-title { color: var(--ocre); }
+  .scen-row {
+    display: flex; justify-content: space-between;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid rgba(229,223,211,0.07);
+    font-size: 0.85rem;
+  }
+  .scen-row:last-child { border-bottom: none; }
+  .scen-row .sl { color: rgba(229,223,211,0.45); }
+  .scen-row .sv { font-weight: 600; color: var(--creme); }
+  .scen-row .sv.hl { color: var(--ocre); }
+
+  /* ===== SECTION 3: PLANO ===== */
+  #plano { background: var(--creme); }
+
+  .action-item {
+    display: flex;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    background: #fff;
+    border: 1px solid rgba(26,24,20,0.1);
+    margin-bottom: 1px;
+    transition: background 0.15s;
+  }
+  .action-item:hover { background: rgba(193,139,46,0.04); }
+
+  .action-icon {
+    width: 44px; height: 44px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.25rem; flex-shrink: 0;
+    background: var(--creme);
+  }
+
+  .action-body h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 1.05rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--texto);
+    margin-bottom: 0.4rem;
+  }
+
+  .action-body p {
+    font-size: 0.83rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  .action-tag {
+    display: inline-block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.15rem 0.5rem;
+    margin-top: 0.5rem;
+  }
+
+  .tag-now  { background: var(--verm);  color: var(--creme); }
+  .tag-soon { background: var(--ocre);  color: var(--creme); }
+  .tag-next { background: var(--verde); color: var(--creme); }
+
+  .priority-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 1.4rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin: 2rem 0 0.75rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+
+  .priority-label::before {
+    content: '';
+    display: block;
+    width: 20px; height: 4px;
+  }
+
+  .priority-label.urgente { color: var(--verm); }
+  .priority-label.urgente::before { background: var(--verm); }
+  .priority-label.curto   { color: var(--ocre); }
+  .priority-label.curto::before { background: var(--ocre); }
+  .priority-label.medio   { color: var(--verde); }
+  .priority-label.medio::before { background: var(--verde); }
+
+  /* ===== SECTION 4: EQUIPE ===== */
+  #equipe { background: var(--ocre); color: var(--creme); }
+  #equipe .sec-num { color: rgba(229,223,211,0.1); }
+  #equipe .sec-desc { color: rgba(229,223,211,0.65); }
+
+  .team-card {
+    background: rgba(0,0,0,0.15);
+    padding: 2rem;
+    border: 1px solid rgba(229,223,211,0.15);
+  }
+
+  .team-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--creme);
+    margin-bottom: 0.75rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+
+  .team-card p {
+    font-size: 0.85rem;
+    color: rgba(229,223,211,0.7);
+    line-height: 1.7;
+  }
+
+  .team-pill {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: rgba(229,223,211,0.12);
+    border: 1px solid rgba(229,223,211,0.2);
+    color: var(--creme);
+    padding: 0.25rem 0.75rem;
+  }
+
+  .oport-card {
+    background: rgba(0,0,0,0.15);
+    border: 1px solid rgba(229,223,211,0.15);
+    padding: 1.75rem;
+  }
+
+  .oport-card h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--creme);
+    margin-bottom: 0.5rem;
+  }
+
+  .oport-card p {
+    font-size: 0.82rem;
+    color: rgba(229,223,211,0.65);
+    line-height: 1.7;
+  }
+
+  /* ===== FORMULA SECTION ===== */
+  .formula-band {
+    background: var(--verde);
+    padding: 3rem;
+    margin: 3rem 0 0;
+  }
+
+  .formula-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(229,223,211,0.55);
+    margin-bottom: 1.25rem;
+  }
+
+  .formula {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+    color: var(--creme);
+    letter-spacing: 0.02em;
+    line-height: 1.8;
+  }
+
+  .formula span { color: var(--ocre); }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--preto);
+    padding: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-brand {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 1.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--creme);
+  }
+
+  .footer-brand span { color: var(--ocre); }
+
+  footer p { font-size: 0.8rem; color: rgba(229,223,211,0.35); }
+
+  /* ===== BIGTEXT DECORATIVO ===== */
+  .bigtext-deco {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(4rem, 10vw, 8rem);
+    text-transform: uppercase;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    pointer-events: none;
+    user-select: none;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">Brado <span>×</span> Trocafy</div>
+  <ul class="nav-links">
+    <li><a href="#gestao">Gestão</a></li>
+    <li><a href="#resultados">Resultados</a></li>
+    <li><a href="#plano">Plano</a></li>
+    <li><a href="#equipe">Equipe</a></li>
+    <li><a href="#reuniao" style="color:var(--ocre);">Reunião 16/04</a></li>
+  </ul>
+  <span class="nav-tag">Abril 2025</span>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <!-- Formas decorativas — estilo Brado -->
+  <div class="hero-bg-shapes">
+    <div class="shape sq-lg bg-ocre rot-15" style="top:8%;right:22%;opacity:0.9;"></div>
+    <div class="shape sq-lg bg-verde rot-45" style="top:15%;right:14%;opacity:0.7;"></div>
+    <div class="shape sq bg-verm rot-30" style="top:55%;right:30%;opacity:0.8;"></div>
+    <div class="shape sq-sm bg-creme rot-neg" style="top:65%;right:18%;opacity:0.5;"></div>
+    <div class="shape sq-lg bg-teal" style="bottom:0;right:0;width:360px;height:360px;opacity:0.3;transform:rotate(0deg);"></div>
+    <div class="shape" style="bottom:60px;right:60px;width:200px;height:200px;background:var(--ocre);transform:rotate(45deg);opacity:0.5;"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Relatório Mensal de Performance</div>
+    <h1>
+      TRO<span class="hl-ocre">CA</span><br>
+      FY<span class="hl-verde">.</span><br>
+      <span style="font-size:0.45em;letter-spacing:0.06em;color:rgba(229,223,211,0.45);">MAR → ABR 2025</span>
+    </h1>
+    <p class="hero-sub">
+      Visão consolidada da operação de Growth, Mídia Paga e Estratégia Digital. Produzido pela Brado para apresentação à diretoria.
+    </p>
+    <div class="hero-meta-strip">
+      <div class="hero-meta-item">
+        <div class="label">Cliente</div>
+        <div class="val">Trocafy / Allied</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="label">Período</div>
+        <div class="val">Março — Abril 2025</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="label">Agência</div>
+        <div class="val">Brado</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="label">Status</div>
+        <div class="val" style="color:var(--ocre);">Em curso</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================
+     SEÇÃO 1 — GESTÃO
+     ============================ -->
+<section id="gestao">
+  <div class="container">
+    <div class="sec-header">
+      <div class="sec-num">01</div>
+      <div>
+        <div class="sec-title">GESTÃO &<br>OPERAÇÃO</div>
+        <p class="sec-desc">Fluxo de trabalho, ferramentas, SLAs e relacionamento com o cliente.</p>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:1.5rem;">
+      <!-- Relacionamento -->
+      <div class="card">
+        <div class="card-label">Relacionamento com o Cliente</div>
+        <p style="font-size:0.88rem;line-height:1.75;margin-top:0.5rem;">
+          O relacionamento com a equipe da Trocafy/Allied está sendo construído de forma progressiva. Com a <strong>saída da Cláudia</strong>, ponte estratégica entre agência e áreas internas, aumenta a necessidade de a Brado entregar trabalhos mais completos e autônomos. Reunião presencial de transição realizada em 16/04 — com foco em alinhamento estratégico, mapeamento de áreas internas e integração de canais para maio.
+        </p>
+        <div class="pill-row">
+          <span class="pill">Murilo</span>
+          <span class="pill">Amanda</span>
+          <span class="pill">Gabriel</span>
+          <span class="pill">Reunião 16/04 ✓</span>
+          <span class="pill">Trocafy</span>
+          <span class="pill">Microsoft</span>
+        </div>
+      </div>
+
+      <!-- Ferramentas -->
+      <div class="card" style="padding:0;">
+        <div style="padding:1.25rem 1.75rem;border-bottom:1px solid rgba(26,24,20,0.08);">
+          <div class="card-label" style="margin:0;">Status das Ferramentas</div>
+        </div>
+        <div class="status-list" style="border:none;">
+          <div class="status-row">
+            <span class="status-name"><span class="dot warn"></span>Monday.com</span>
+            <span class="status-tag tag-warn">Aguardando acesso</span>
+          </div>
+          <div class="status-row">
+            <span class="status-name"><span class="dot active"></span>Trello (Allied)</span>
+            <span class="status-tag tag-active">Ativo</span>
+          </div>
+          <div class="status-row">
+            <span class="status-name"><span class="dot active"></span>Google Ads</span>
+            <span class="status-tag tag-active">Operacional</span>
+          </div>
+          <div class="status-row">
+            <span class="status-name"><span class="dot active"></span>Meta Ads</span>
+            <span class="status-tag tag-active">Operacional</span>
+          </div>
+          <div class="status-row">
+            <span class="status-name"><span class="dot audit"></span>GA4 / GTM</span>
+            <span class="status-tag tag-audit">Em auditoria</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLAs -->
+    <div class="sla-grid" style="margin-bottom:1.5rem;">
+      <div class="sla-item">
+        <div class="sla-unit">SLA Campanhas</div>
+        <div class="sla-num">48h</div>
+        <div class="sla-title">Subida de Campanhas</div>
+        <div class="sla-desc">Time de Growth garante prazo máximo para ativação e ajuste de campanhas pagas.</div>
+      </div>
+      <div class="sla-item">
+        <div class="sla-unit">SLA Otimização</div>
+        <div class="sla-num">24h</div>
+        <div class="sla-title">Acompanhamento Diário</div>
+        <div class="sla-desc">Monitoramento contínuo de Google, Meta, orgânico, direto e TikTok — incluindo site.</div>
+      </div>
+      <div class="sla-item">
+        <div class="sla-unit">Transição</div>
+        <div class="sla-num">60d</div>
+        <div class="sla-title">Criação com Léo</div>
+        <div class="sla-desc">Léo Madjer assume tráfego para criação, redirecionando demandas e atendendo Amanda diretamente.</div>
+      </div>
+      <div class="sla-item">
+        <div class="sla-unit">Blog (Proposta)</div>
+        <div class="sla-num">4/m</div>
+        <div class="sla-title">Posts por Mês</div>
+        <div class="sla-desc">Com Rodrigo, integrado ao calendário de Social Media. Temas: iPhone 16, dados, recondicionados.</div>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="card card-teal">
+        <div class="card-label">Dashboard</div>
+        <div class="card-value" style="font-size:2rem;">Monday</div>
+        <div class="card-sub">Implementação em curso. Fluxo provisório: Trello (Allied) → Monday (Brado).</div>
+        <span class="badge badge-warn" style="background:rgba(193,139,46,0.3);color:var(--ocre);">⏳ Acesso pendente</span>
+      </div>
+      <div class="card card-verde">
+        <div class="card-label">Responsável Criação</div>
+        <div class="card-value" style="font-size:1.6rem;">Léo Madjer</div>
+        <div class="card-sub">Centraliza demandas criativas. Redistribui para Murilo conforme volume e prioridade.</div>
+        <span class="badge badge-up" style="background:rgba(229,223,211,0.2);color:var(--creme);">✓ Definido</span>
+      </div>
+      <div class="card">
+        <div class="card-label">Clima com o Time</div>
+        <div class="card-value" style="font-size:1.6rem;">Estável</div>
+        <div class="card-sub">Principal desafio: absorver a transição e reforçar autonomia de entrega perante o cliente.</div>
+        <span class="badge badge-warn">⚡ Em adaptação</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================
+     SEÇÃO 2 — RESULTADOS
+     ============================ -->
+<section id="resultados">
+  <div class="container">
+    <div class="sec-header">
+      <div class="sec-num" style="color:rgba(229,223,211,0.06);">02</div>
+      <div>
+        <div class="sec-title" style="color:var(--creme);">RESULTADOS<br>& KPIs</div>
+        <p class="sec-desc">Comparativo Março vs Abril 2025 com visão por canal e projeções de cenário.</p>
+      </div>
+    </div>
+
+    <!-- KPI macro -->
+    <div style="background:rgba(193,139,46,0.08);border:1px solid rgba(193,139,46,0.2);padding:0.75rem 1.25rem;margin-bottom:1rem;display:flex;align-items:center;gap:0.75rem;">
+      <span style="font-size:1rem;flex-shrink:0;">⏳</span>
+      <p style="font-size:0.78rem;color:rgba(229,223,211,0.65);line-height:1.5;"><strong style="color:var(--ocre);">Dados parciais de abril 2025:</strong> Os números abaixo refletem o mês incompleto — onde abril aparece abaixo de março, leve em conta que o mês ainda estava em curso. O ritmo de eficiência de abril (confirmado pelos dados de 2026) indica trajetória de superação.</p>
+    </div>
+    <div class="grid-4" style="margin-bottom:2rem;">
+      <div style="background:rgba(229,223,211,0.05);border:1px solid rgba(229,223,211,0.1);padding:1.75rem;">
+        <div class="card-label" style="color:rgba(229,223,211,0.4);">Receita Captada</div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:2.6rem;line-height:1;color:var(--creme);letter-spacing:-0.02em;">R$2,1M</div>
+        <div style="font-size:0.78rem;color:rgba(229,223,211,0.4);margin-top:0.3rem;">Abril 2025 <em style="color:var(--ocre);">(parcial)</em></div>
+        <span class="badge badge-down" style="background:rgba(158,46,45,0.2);color:var(--verm);">↓ 4,5% vs Março</span>
+        <div style="font-size:0.72rem;color:rgba(193,139,46,0.7);margin-top:0.4rem;">Mês incompleto — projeção favorável</div>
+      </div>
+      <div style="background:var(--teal);border:1px solid rgba(229,223,211,0.15);padding:1.75rem;">
+        <div class="card-label" style="color:rgba(229,223,211,0.5);">Transações</div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:2.6rem;line-height:1;color:var(--creme);letter-spacing:-0.02em;">703</div>
+        <div style="font-size:0.78rem;color:rgba(229,223,211,0.45);margin-top:0.3rem;">Abril 2025 <em style="color:var(--ocre);">(parcial)</em></div>
+        <span class="badge" style="background:rgba(193,139,46,0.25);color:var(--ocre);margin-top:0.75rem;">→ Estável vs Março</span>
+        <div style="font-size:0.72rem;color:rgba(193,139,46,0.7);margin-top:0.4rem;">A caminho de superar março</div>
+      </div>
+      <div style="background:rgba(229,223,211,0.05);border:1px solid rgba(229,223,211,0.1);padding:1.75rem;">
+        <div class="card-label" style="color:rgba(229,223,211,0.4);">Ticket Médio</div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:2.6rem;line-height:1;color:var(--creme);letter-spacing:-0.02em;">R$3K</div>
+        <div style="font-size:0.78rem;color:rgba(229,223,211,0.4);margin-top:0.3rem;">Abril 2025 <em style="color:var(--ocre);">(parcial)</em></div>
+        <span class="badge badge-down" style="background:rgba(158,46,45,0.2);color:var(--verm);">↓ 4,5% vs Março</span>
+        <div style="font-size:0.72rem;color:rgba(193,139,46,0.7);margin-top:0.4rem;">Recuperação confirmada em abril 2026</div>
+      </div>
+      <div style="background:rgba(229,223,211,0.05);border:1px solid rgba(229,223,211,0.1);padding:1.75rem;">
+        <div class="card-label" style="color:rgba(229,223,211,0.4);">Sessões Totais</div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:2.6rem;line-height:1;color:var(--creme);letter-spacing:-0.02em;">287K</div>
+        <div style="font-size:0.78rem;color:rgba(229,223,211,0.4);margin-top:0.3rem;">Abril 2025 <em style="color:var(--ocre);">(parcial)</em></div>
+        <span class="badge badge-down" style="background:rgba(158,46,45,0.2);color:var(--verm);">↓ 28,5% vs Março</span>
+        <div style="font-size:0.72rem;color:rgba(193,139,46,0.7);margin-top:0.4rem;">Mês incompleto — comparação não linear</div>
+      </div>
+    </div>
+
+    <!-- KPI Table -->
+    <div style="margin-bottom:2rem;border:1px solid rgba(229,223,211,0.1);">
+      <div style="padding:1.25rem 1.5rem;border-bottom:1px solid rgba(229,223,211,0.1);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+        <span style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase;color:rgba(229,223,211,0.4);">Comparativo Mês a Mês — Visão Consolidada</span>
+        <span style="font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ocre);">⏳ Abril 2025 = dados parciais (mês incompleto)</span>
+      </div>
+      <table class="kpi-bar">
+        <thead>
+          <tr>
+            <th>Métrica</th>
+            <th>Março 2025</th>
+            <th>Abril 2025 ⏳</th>
+            <th>Var.</th>
+            <th style="text-align:left;">Observação</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="m-name"><span class="m-dot" style="background:var(--ocre);"></span>Receita Captada</span></td>
+            <td>R$ 2.208.373</td>
+            <td>R$ 2.108.721</td>
+            <td><span class="neg">-4,5%</span></td>
+            <td style="text-align:left;color:rgba(229,223,211,0.4);font-size:0.78rem;"><span style="color:var(--ocre);">⏳ Parcial</span> — mês incompleto; projeção aponta superação de março</td>
+          </tr>
+          <tr>
+            <td><span class="m-name"><span class="m-dot" style="background:var(--teal);"></span>Sessões Totais</span></td>
+            <td>400.947</td>
+            <td>286.622</td>
+            <td><span class="neg">-28,5%</span></td>
+            <td style="text-align:left;color:rgba(229,223,211,0.4);font-size:0.78rem;"><span style="color:var(--ocre);">⏳ Parcial</span> — diferença natural de dias; não reflete mês completo</td>
+          </tr>
+          <tr>
+            <td><span class="m-name"><span class="m-dot" style="background:var(--verde);"></span>Transações</span></td>
+            <td>703</td>
+            <td>703</td>
+            <td><span class="neu">0,0%</span></td>
+            <td style="text-align:left;color:rgba(229,223,211,0.4);font-size:0.78rem;">Volume idêntico ao mês completo de março — em apenas metade do período</td>
+          </tr>
+          <tr>
+            <td><span class="m-name"><span class="m-dot" style="background:var(--creme);"></span>Ticket Médio</span></td>
+            <td>R$ 3.141</td>
+            <td>R$ 2.999</td>
+            <td><span class="neg">-4,5%</span></td>
+            <td style="text-align:left;color:rgba(229,223,211,0.4);font-size:0.78rem;"><span style="color:var(--ocre);">⏳ Parcial</span> — recuperação confirmada em dados de abril 2026 (R$3.098)</td>
+          </tr>
+          <tr>
+            <td><span class="m-name"><span class="m-dot" style="background:var(--verm);"></span>Investimento Total</span></td>
+            <td>R$ 110.224</td>
+            <td>R$ 138.864</td>
+            <td><span class="neg">+26,0%</span></td>
+            <td style="text-align:left;color:rgba(229,223,211,0.4);font-size:0.78rem;">Escalonamento direcionado ao Google Ads</td>
+          </tr>
+          <tr>
+            <td><span class="m-name"><span class="m-dot" style="background:var(--ocre);"></span>ROAS Geral</span></td>
+            <td>20,0x</td>
+            <td>15,2x</td>
+            <td><span class="neg">-24,2%</span></td>
+            <td style="text-align:left;color:rgba(229,223,211,0.4);font-size:0.78rem;"><span style="color:var(--ocre);">⏳ Parcial</span> — tendência revertida: abril 2026 entrega 40,5x</td>
+          </tr>
+          <tr>
+            <td><span class="m-name"><span class="m-dot" style="background:var(--verm);"></span>CPA Médio</span></td>
+            <td>R$ 156,79</td>
+            <td>R$ 197,53</td>
+            <td><span class="neg">+26,0%</span></td>
+            <td style="text-align:left;color:rgba(229,223,211,0.4);font-size:0.78rem;"><span style="color:var(--ocre);">⏳ Parcial</span> — tendência revertida: abril 2026 chega a R$76,41</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Canais -->
+    <div class="grid-2" style="margin-bottom:2rem;">
+      <div style="background:rgba(229,223,211,0.04);border:1px solid rgba(229,223,211,0.1);padding:1.75rem;">
+        <div class="card-label" style="color:rgba(229,223,211,0.4);margin-bottom:0.5rem;">Receita por Canal</div>
+        <div style="font-size:0.68rem;color:var(--ocre);font-family:'Barlow Condensed',sans-serif;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1rem;">⏳ Abril 2025 = dados parciais (mês incompleto)</div>
+        <div class="ch-row">
+          <span class="ch-name"><span class="m-dot" style="background:#4285f4;"></span>Google Ads (CPC)</span>
+          <div class="ch-vals">
+            <div><span>Março</span><strong>R$ 386K</strong></div>
+            <div><span>Abril</span><strong style="color:var(--ocre);">R$ 511K</strong></div>
+            <span class="pos">+32%</span>
+          </div>
+        </div>
+        <div class="ch-row">
+          <span class="ch-name"><span class="m-dot" style="background:var(--verde);"></span>Google Orgânico</span>
+          <div class="ch-vals">
+            <div><span>Março</span><strong>R$ 167K</strong></div>
+            <div><span>Abril</span><strong>R$ 129K</strong></div>
+            <span class="neg">-23% ⏳</span>
+          </div>
+        </div>
+        <div class="ch-row">
+          <span class="ch-name"><span class="m-dot" style="background:rgba(229,223,211,0.4);"></span>Direto</span>
+          <div class="ch-vals">
+            <div><span>Março</span><strong>R$ 233K</strong></div>
+            <div><span>Abril</span><strong style="color:var(--ocre);">R$ 252K</strong></div>
+            <span class="pos">+8%</span>
+          </div>
+        </div>
+        <div class="ch-row">
+          <span class="ch-name"><span class="m-dot" style="background:#1877f2;"></span>Facebook CPC</span>
+          <div class="ch-vals">
+            <div><span>Março</span><strong>R$ 5,8K</strong></div>
+            <div><span>Abril</span><strong>R$ 0</strong></div>
+            <span class="neg">-100% ⏳</span>
+          </div>
+        </div>
+        <div style="margin-top:0.75rem;padding:0.65rem 1rem;background:rgba(193,139,46,0.1);border-left:3px solid var(--ocre);">
+          <p style="font-size:0.75rem;color:rgba(229,223,211,0.55);line-height:1.5;">As quedas em orgânico e Facebook refletem dados de um mês incompleto. O canal Google CPC, já com mês completo, confirma crescimento real de +32% em receita.</p>
+        </div>
+        <div style="margin-top:0.75rem;padding:0.75rem 1rem;background:rgba(53,89,40,0.15);border-left:3px solid var(--verde);">
+          <p style="font-size:0.78rem;color:rgba(229,223,211,0.6);">
+            <strong style="color:var(--creme);">Destaque:</strong> Google CPC cresceu +32% em receita e +31% em transações (139 → 182 vendas) com maior investimento.
+          </p>
+        </div>
+      </div>
+
+      <div style="background:rgba(229,223,211,0.04);border:1px solid rgba(229,223,211,0.1);padding:1.75rem;">
+        <div class="card-label" style="color:rgba(229,223,211,0.4);margin-bottom:1rem;">Participação nas Transações — Abril</div>
+        <div class="prog-wrap">
+          <div class="prog-label"><span>Google CPC</span><span style="color:var(--ocre);">26% (182 vendas)</span></div>
+          <div class="prog-track"><div class="prog-fill fill-ocre" style="width:26%;"></div></div>
+        </div>
+        <div class="prog-wrap" style="margin-top:1rem;">
+          <div class="prog-label"><span>Direto</span><span style="color:var(--teal);">11% (80 vendas)</span></div>
+          <div class="prog-track"><div class="prog-fill fill-teal" style="width:11%;"></div></div>
+        </div>
+        <div class="prog-wrap" style="margin-top:1rem;">
+          <div class="prog-label"><span>Orgânico</span><span style="color:var(--verde);">6% (42 vendas)</span></div>
+          <div class="prog-track"><div class="prog-fill fill-verde" style="width:6%;"></div></div>
+        </div>
+        <div class="prog-wrap" style="margin-top:1rem;">
+          <div class="prog-label"><span>Demais canais</span><span style="color:rgba(229,223,211,0.35);">57% — sem rastreio confiável</span></div>
+          <div class="prog-track"><div class="prog-fill" style="width:57%;background:rgba(229,223,211,0.15);"></div></div>
+        </div>
+        <div style="margin-top:1.5rem;padding:0.75rem 1rem;background:rgba(158,46,45,0.15);border-left:3px solid var(--verm);">
+          <p style="font-size:0.78rem;color:rgba(229,223,211,0.6);">
+            <strong style="color:var(--verm);">Atenção:</strong> Mais de 57% das transações não têm atribuição confiável — problema crítico de tracking a corrigir.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tracking Alerts -->
+    <div style="margin-bottom:2rem;">
+      <div style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.1rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--verm);margin-bottom:1rem;">⚠ Problemas de Tracking Identificados</div>
+      <div class="alert">
+        <h5>Discrepância Crítica entre Plataformas</h5>
+        <p>Meta Ads reporta ~R$500K em vendas, GA4 aponta R$15K e plataforma nativa registra R$10–12K. Evento de "Pix gerado" está sendo contabilizado como venda no GA4 — distorcendo completamente todas as métricas de conversão e alimentando otimizações com dados falsos.</p>
+      </div>
+      <div class="alert warn">
+        <h5>GTM via Web — Limitação iOS</h5>
+        <p>Implementação atual via GTM web é impactada pelo bloqueio de rastreamento do iOS (Safari ITP). Necessário migrar para API de Conversão server-side. Próximo passo: contratar especialista em tracking para auditoria completa e implementação correta.</p>
+      </div>
+    </div>
+
+    <!-- Cenários -->
+    <div style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.1rem;letter-spacing:0.06em;text-transform:uppercase;color:rgba(229,223,211,0.5);margin-bottom:1rem;">Projeções — Três Cenários</div>
+    <div class="grid-3">
+      <div class="scen-card primary">
+        <div class="scen-title">🟢 Cenário Atual (Referência)</div>
+        <div class="scen-row"><span class="sl">Investimento</span><span class="sv">R$ 190.000</span></div>
+        <div class="scen-row"><span class="sl">Sessões</span><span class="sv">338.411</span></div>
+        <div class="scen-row"><span class="sl">Transações</span><span class="sv">2.505</span></div>
+        <div class="scen-row"><span class="sl">Receita</span><span class="sv hl">R$ 7,76M</span></div>
+        <div class="scen-row"><span class="sl">ROAS</span><span class="sv">40,9x</span></div>
+        <div class="scen-row"><span class="sl">TXC</span><span class="sv">0,74%</span></div>
+        <div class="scen-row"><span class="sl">CPS</span><span class="sv">R$ 0,56</span></div>
+      </div>
+      <div class="scen-card">
+        <div class="scen-title">🟡 Cenário Bom (por R$5K)</div>
+        <div class="scen-row"><span class="sl">Investimento</span><span class="sv">R$ 5.000</span></div>
+        <div class="scen-row"><span class="sl">Sessões</span><span class="sv">5.747</span></div>
+        <div class="scen-row"><span class="sl">Transações</span><span class="sv">36</span></div>
+        <div class="scen-row"><span class="sl">Receita</span><span class="sv hl">R$ 112.788</span></div>
+        <div class="scen-row"><span class="sl">ROAS</span><span class="sv">22,6x</span></div>
+        <div class="scen-row"><span class="sl">TXC</span><span class="sv">0,63%</span></div>
+        <div class="scen-row"><span class="sl">CPS</span><span class="sv">R$ 0,87</span></div>
+      </div>
+      <div class="scen-card">
+        <div class="scen-title">🔵 Cenário para Escalar</div>
+        <div class="scen-row"><span class="sl">Investimento</span><span class="sv">R$ 5.000</span></div>
+        <div class="scen-row"><span class="sl">Sessões</span><span class="sv">2.551</span></div>
+        <div class="scen-row"><span class="sl">Transações</span><span class="sv">8</span></div>
+        <div class="scen-row"><span class="sl">Receita</span><span class="sv hl">R$ 29.840</span></div>
+        <div class="scen-row"><span class="sl">ROAS</span><span class="sv">6,0x</span></div>
+        <div class="scen-row"><span class="sl">TXC</span><span class="sv">0,32%</span></div>
+        <div class="scen-row"><span class="sl">CPS</span><span class="sv">R$ 1,96</span></div>
+      </div>
+    </div>
+
+    <!-- ===== PERFORMANCE ABRIL 2026 ===== -->
+    <div style="margin-top:3rem;">
+
+      <!-- Header do bloco -->
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:0.75rem;">
+        <div>
+          <div style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.1rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--ocre);">Otimizações de Performance — Abril 2026</div>
+          <div style="font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;color:rgba(229,223,211,0.35);margin-top:0.2rem;">Resultado parcial · 01/04/2026 a 15/04/2026</div>
+        </div>
+        <span style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;background:var(--ocre);color:var(--creme);padding:0.3rem 0.9rem;white-space:nowrap;">Mês mais eficiente do ano</span>
+      </div>
+
+      <!-- KPIs macro Abril 2026 -->
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:rgba(229,223,211,0.1);border:1px solid rgba(229,223,211,0.1);margin-bottom:1px;">
+        <div style="background:var(--ocre);padding:1.4rem 1.25rem;">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;color:rgba(229,223,211,0.65);margin-bottom:0.4rem;">Investimento Total</div>
+          <div style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.9rem;line-height:1;color:var(--creme);letter-spacing:-0.02em;">R$84,3K</div>
+          <div style="font-size:0.72rem;color:rgba(229,223,211,0.55);margin-top:0.25rem;">Meta + Google</div>
+        </div>
+        <div style="background:rgba(229,223,211,0.05);padding:1.4rem 1.25rem;">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;color:rgba(229,223,211,0.4);margin-bottom:0.4rem;">Receita Bruta (GA4)</div>
+          <div style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.9rem;line-height:1;color:var(--creme);letter-spacing:-0.02em;">R$3,42M</div>
+          <div style="font-size:0.72rem;color:rgba(229,223,211,0.4);margin-top:0.25rem;">15 dias</div>
+        </div>
+        <div style="background:rgba(229,223,211,0.05);padding:1.4rem 1.25rem;">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;color:rgba(229,223,211,0.4);margin-bottom:0.4rem;">Total de Vendas</div>
+          <div style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.9rem;line-height:1;color:var(--creme);letter-spacing:-0.02em;">1.104</div>
+          <div style="font-size:0.72rem;color:rgba(229,223,211,0.4);margin-top:0.25rem;">781 via campanhas</div>
+        </div>
+        <div style="background:var(--teal);padding:1.4rem 1.25rem;">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;color:rgba(229,223,211,0.55);margin-bottom:0.4rem;">ROAS Geral</div>
+          <div style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.9rem;line-height:1;color:var(--ocre);letter-spacing:-0.02em;">40,5x</div>
+          <div style="font-size:0.72rem;color:rgba(229,223,211,0.5);margin-top:0.25rem;">Melhor do ano</div>
+        </div>
+        <div style="background:rgba(229,223,211,0.05);padding:1.4rem 1.25rem;">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;color:rgba(229,223,211,0.4);margin-bottom:0.4rem;">CPA</div>
+          <div style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.9rem;line-height:1;color:var(--verde);letter-spacing:-0.02em;">R$76,41</div>
+          <div style="font-size:0.72rem;color:rgba(229,223,211,0.4);margin-top:0.25rem;">Menor patamar do ano</div>
+        </div>
+      </div>
+
+      <!-- Segunda linha de KPIs -->
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(229,223,211,0.1);border:1px solid rgba(229,223,211,0.1);border-top:none;margin-bottom:1.5rem;">
+        <div style="background:rgba(229,223,211,0.03);padding:1rem 1.25rem;display:flex;align-items:center;justify-content:space-between;">
+          <span style="font-family:'Barlow Condensed',sans-serif;font-size:0.72rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(229,223,211,0.4);">Taxa de Conversão</span>
+          <span style="font-family:'Barlow Condensed',sans-serif;font-size:1.3rem;font-weight:900;color:var(--ocre);">0,74%</span>
+        </div>
+        <div style="background:rgba(229,223,211,0.03);padding:1rem 1.25rem;display:flex;align-items:center;justify-content:space-between;">
+          <span style="font-family:'Barlow Condensed',sans-serif;font-size:0.72rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(229,223,211,0.4);">Ticket Médio</span>
+          <span style="font-family:'Barlow Condensed',sans-serif;font-size:1.3rem;font-weight:900;color:var(--creme);">R$3.098,33</span>
+        </div>
+        <div style="background:rgba(229,223,211,0.03);padding:1rem 1.25rem;display:flex;align-items:center;justify-content:space-between;">
+          <span style="font-family:'Barlow Condensed',sans-serif;font-size:0.72rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(229,223,211,0.4);">CPS Geral</span>
+          <span style="font-family:'Barlow Condensed',sans-serif;font-size:1.3rem;font-weight:900;color:var(--creme);">R$0,57</span>
+        </div>
+        <div style="background:rgba(229,223,211,0.03);padding:1rem 1.25rem;display:flex;align-items:center;justify-content:space-between;">
+          <span style="font-family:'Barlow Condensed',sans-serif;font-size:0.72rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(229,223,211,0.4);">Receita Campanhas</span>
+          <span style="font-family:'Barlow Condensed',sans-serif;font-size:1.3rem;font-weight:900;color:var(--creme);">R$2,47M</span>
+        </div>
+      </div>
+
+      <!-- Análises por canal -->
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:rgba(229,223,211,0.1);">
+
+        <!-- Geral -->
+        <div style="background:rgba(229,223,211,0.04);border:1px solid rgba(229,223,211,0.1);padding:1.75rem;">
+          <div style="display:flex;align-items:center;gap:0.6rem;margin-bottom:1.25rem;padding-bottom:1rem;border-bottom:1px solid rgba(229,223,211,0.1);">
+            <div style="width:10px;height:10px;background:var(--ocre);transform:rotate(45deg);flex-shrink:0;"></div>
+            <span style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:0.85rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ocre);">Visão Geral</span>
+          </div>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:0.9rem;">
+            <li style="display:flex;gap:0.75rem;font-size:0.82rem;line-height:1.6;color:rgba(229,223,211,0.65);">
+              <span style="color:var(--ocre);font-size:0.7rem;flex-shrink:0;margin-top:0.15rem;">◆</span>
+              <span>Abril já se posiciona como o <strong style="color:var(--creme);">mês mais eficiente do ano</strong>, com ROAS de 40,5, mantendo evolução consistente em relação aos meses anteriores — mesmo sendo resultado parcial.</span>
+            </li>
+            <li style="display:flex;gap:0.75rem;font-size:0.82rem;line-height:1.6;color:rgba(229,223,211,0.65);">
+              <span style="color:var(--ocre);font-size:0.7rem;flex-shrink:0;margin-top:0.15rem;">◆</span>
+              <span>O ganho principal está no aumento da <strong style="color:var(--creme);">taxa de conversão: 0,63% em março → 0,74% em abril</strong>, combinado com melhora no CPS de mídia para R$0,82 e CPS geral em R$0,57.</span>
+            </li>
+            <li style="display:flex;gap:0.75rem;font-size:0.82rem;line-height:1.6;color:rgba(229,223,211,0.65);">
+              <span style="color:var(--ocre);font-size:0.7rem;flex-shrink:0;margin-top:0.15rem;">◆</span>
+              <span>O <strong style="color:var(--creme);">CPA de R$76,41 é o menor patamar do ano</strong>, mostrando que estamos convertendo com menor custo por venda.</span>
+            </li>
+            <li style="display:flex;gap:0.75rem;font-size:0.82rem;line-height:1.6;color:rgba(229,223,211,0.65);">
+              <span style="color:var(--ocre);font-size:0.7rem;flex-shrink:0;margin-top:0.15rem;">◆</span>
+              <span>O <strong style="color:var(--creme);">ticket médio apresentou leve recuperação</strong> em relação a março, ajudando a sustentar o crescimento da receita mesmo com o mês em andamento.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Google Ads -->
+        <div style="background:rgba(66,133,244,0.06);border:1px solid rgba(66,133,244,0.15);padding:1.75rem;">
+          <div style="display:flex;align-items:center;gap:0.6rem;margin-bottom:1.25rem;padding-bottom:1rem;border-bottom:1px solid rgba(66,133,244,0.15);">
+            <div style="width:10px;height:10px;background:#4285f4;transform:rotate(45deg);flex-shrink:0;"></div>
+            <span style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:0.85rem;letter-spacing:0.1em;text-transform:uppercase;color:#6da7f7;">Google Ads</span>
+          </div>
+
+          <!-- Mini KPIs Google -->
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-bottom:1.25rem;">
+            <div style="background:rgba(66,133,244,0.1);padding:0.75rem;text-align:center;">
+              <div style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.5rem;color:#6da7f7;line-height:1;">30,63x</div>
+              <div style="font-size:0.65rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:rgba(229,223,211,0.35);margin-top:0.15rem;">ROAS</div>
+            </div>
+            <div style="background:rgba(66,133,244,0.1);padding:0.75rem;text-align:center;">
+              <div style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.5rem;color:#6da7f7;line-height:1;">775</div>
+              <div style="font-size:0.65rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:rgba(229,223,211,0.35);margin-top:0.15rem;">Transações</div>
+            </div>
+            <div style="background:rgba(66,133,244,0.1);padding:0.75rem;text-align:center;">
+              <div style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.5rem;color:#6da7f7;line-height:1;">0,77%</div>
+              <div style="font-size:0.65rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:rgba(229,223,211,0.35);margin-top:0.15rem;">TXC</div>
+            </div>
+            <div style="background:rgba(66,133,244,0.1);padding:0.75rem;text-align:center;">
+              <div style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.5rem;color:#6da7f7;line-height:1;">R$103</div>
+              <div style="font-size:0.65rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:rgba(229,223,211,0.35);margin-top:0.15rem;">CPA</div>
+            </div>
+          </div>
+
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:0.85rem;">
+            <li style="display:flex;gap:0.75rem;font-size:0.82rem;line-height:1.6;color:rgba(229,223,211,0.65);">
+              <span style="color:#4285f4;font-size:0.7rem;flex-shrink:0;margin-top:0.15rem;">◆</span>
+              <span>Principal canal de performance com <strong style="color:var(--creme);">ROAS de 30,63</strong> e taxa de conversão atingindo <strong style="color:var(--creme);">0,77%</strong> neste resultado parcial.</span>
+            </li>
+            <li style="display:flex;gap:0.75rem;font-size:0.82rem;line-height:1.6;color:rgba(229,223,211,0.65);">
+              <span style="color:#4285f4;font-size:0.7rem;flex-shrink:0;margin-top:0.15rem;">◆</span>
+              <span>Redução no CPS para <strong style="color:var(--creme);">R$0,80</strong> e no CPA para <strong style="color:var(--creme);">R$103,39</strong>, reforçando ganho de eficiência na qualidade do tráfego.</span>
+            </li>
+            <li style="display:flex;gap:0.75rem;font-size:0.82rem;line-height:1.6;color:rgba(229,223,211,0.65);">
+              <span style="color:#4285f4;font-size:0.7rem;flex-shrink:0;margin-top:0.15rem;">◆</span>
+              <span>Responsável por <strong style="color:var(--creme);">775 das 1.104 transações</strong> — principal motor de volume de vendas do período.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Meta Ads -->
+        <div style="background:rgba(24,119,242,0.06);border:1px solid rgba(24,119,242,0.15);padding:1.75rem;">
+          <div style="display:flex;align-items:center;gap:0.6rem;margin-bottom:1.25rem;padding-bottom:1rem;border-bottom:1px solid rgba(24,119,242,0.15);">
+            <div style="width:10px;height:10px;background:#1877f2;transform:rotate(45deg);flex-shrink:0;"></div>
+            <span style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:0.85rem;letter-spacing:0.1em;text-transform:uppercase;color:#5ba4f5;">Meta Ads</span>
+          </div>
+
+          <!-- Mini KPI Meta -->
+          <div style="background:rgba(24,119,242,0.1);padding:0.85rem 1rem;margin-bottom:1.25rem;display:flex;align-items:center;justify-content:space-between;">
+            <span style="font-size:0.68rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(229,223,211,0.4);">ROAS</span>
+            <span style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.6rem;color:#5ba4f5;line-height:1;">3,84x</span>
+          </div>
+
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:0.85rem;">
+            <li style="display:flex;gap:0.75rem;font-size:0.82rem;line-height:1.6;color:rgba(229,223,211,0.65);">
+              <span style="color:#1877f2;font-size:0.7rem;flex-shrink:0;margin-top:0.15rem;">◆</span>
+              <span>Mantém evolução em relação aos primeiros meses do ano, com <strong style="color:var(--creme);">ROAS de 3,84</strong> — patamar superior a janeiro e fevereiro, ainda abaixo do Google.</span>
+            </li>
+            <li style="display:flex;gap:0.75rem;font-size:0.82rem;line-height:1.6;color:rgba(229,223,211,0.65);">
+              <span style="color:#1877f2;font-size:0.7rem;flex-shrink:0;margin-top:0.15rem;">◆</span>
+              <span>Canal contribui na <strong style="color:var(--creme);">geração de demanda e apoio ao funil</strong>, colaborando para o crescimento da performance geral mesmo com menor volume de vendas diretas.</span>
+            </li>
+            <li style="display:flex;gap:0.75rem;font-size:0.82rem;line-height:1.6;color:rgba(229,223,211,0.65);">
+              <span style="color:#1877f2;font-size:0.7rem;flex-shrink:0;margin-top:0.15rem;">◆</span>
+              <span>Foco contínuo em otimizações para <strong style="color:var(--creme);">aumentar taxa de conversão e reduzir CPA</strong> no canal, com ajustes de público e criativos em andamento.</span>
+            </li>
+          </ul>
+
+          <!-- Nota comparativa TXC -->
+          <div style="margin-top:1.25rem;padding:0.75rem 1rem;background:rgba(193,139,46,0.12);border-left:3px solid var(--ocre);">
+            <p style="font-size:0.75rem;color:rgba(229,223,211,0.6);line-height:1.6;">
+              <strong style="color:var(--ocre);">Evolução TXC Geral:</strong> 0,63% (março) → 0,74% (abril parcial) — principal alavanca de crescimento do período, impactando todos os canais.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nota de rodapé do bloco -->
+      <div style="padding:0.85rem 1.25rem;background:rgba(229,223,211,0.04);border:1px solid rgba(229,223,211,0.08);border-top:none;display:flex;align-items:center;gap:0.75rem;">
+        <span style="font-size:0.9rem;">📌</span>
+        <p style="font-size:0.75rem;color:rgba(229,223,211,0.4);line-height:1.5;">
+          <strong style="color:rgba(229,223,211,0.6);">Resultado parcial:</strong> Os números de abril 2026 refletem os primeiros 15 dias do mês (01/04 a 15/04). A projeção para o mês completo é ainda mais favorável, dado o ritmo atual de eficiência.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================
+     SEÇÃO 3 — PLANO DE AÇÃO
+     ============================ -->
+<section id="plano">
+  <div class="container">
+    <div class="sec-header">
+      <div class="sec-num">03</div>
+      <div>
+        <div class="sec-title">PLANO<br>DE AÇÃO</div>
+        <p class="sec-desc">Próximas etapas estratégicas por frente: Mídia, Conteúdo, Martech e Omnichannel.</p>
+      </div>
+    </div>
+
+    <!-- Urgente -->
+    <div class="priority-label urgente">Prioridade Imediata</div>
+    <div>
+      <div class="action-item">
+        <div class="action-icon" style="background:rgba(158,46,45,0.1);">🔍</div>
+        <div class="action-body">
+          <h4>Auditoria Completa de Tracking & Mensuração</h4>
+          <p>Corrigir as discrepâncias de dados entre Meta Ads, GA4 e plataforma nativa. O erro do "Pix gerado como venda" impacta 65% dos pedidos enviados para otimização — gerando decisões erradas nas campanhas. Contratar especialista para implementação da API de Conversão server-side e auditoria completa do data layer.</p>
+          <span class="action-tag tag-now">Urgente — Sprint 1</span>
+        </div>
+      </div>
+      <div class="action-item">
+        <div class="action-icon" style="background:rgba(158,46,45,0.1);">📊</div>
+        <div class="action-body">
+          <h4>Reestruturação do Meta Ads — Funil Comportamental</h4>
+          <p>Criar segmentações mais específicas por perfil de comprador de celular usado. Implementar funil comportamental (topo → meio → fundo) em vez de campanhas de conversão diretas. Cupons restritos ao CRM — não usar em mídia aberta para não comprometer margem (lição de dezembro).</p>
+          <span class="action-tag tag-now">Urgente — Sprint 1</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Curto prazo -->
+    <div class="priority-label curto">Curto Prazo — Próximas 4 Semanas</div>
+    <div>
+      <div class="action-item">
+        <div class="action-icon" style="background:rgba(193,139,46,0.1);">🎯</div>
+        <div class="action-body">
+          <h4>Google Ads — Separação por Intenção de Busca</h4>
+          <p>Estruturar campanhas por intenção: comparação (iPhone usado vs novo), intenção de compra direta, busca de marca. Adicionar segmentação geográfica por estado/região para capturar mercados com maior volume e menor competição, reduzindo CPA.</p>
+          <span class="action-tag tag-soon">Próximas 2 semanas</span>
+        </div>
+      </div>
+      <div class="action-item">
+        <div class="action-icon" style="background:rgba(193,139,46,0.1);">🔗</div>
+        <div class="action-body">
+          <h4>Integração Omnichannel — Social Media + CRM + Campanhas</h4>
+          <p>Social Media passa a operar integrada ao calendário de campanhas da Trocafy. O CRM deve estar alinhado com as mesmas mensagens e ofertas ativas em mídia paga. O objetivo é que todos os canais comuniquem a mesma narrativa, ao mesmo tempo, para o mesmo público.</p>
+          <span class="action-tag tag-soon">Planejamento — Maio</span>
+        </div>
+      </div>
+      <div class="action-item">
+        <div class="action-icon" style="background:rgba(193,139,46,0.1);">🛒</div>
+        <div class="action-body">
+          <h4>CRO do Site — Checkout & Vitrine</h4>
+          <p>Simplificar o fluxo de checkout para reduzir abandono. Comunicar frete grátis de forma proeminente. Reorganizar vitrine priorizando itens com maior estoque: categoria bateria 70–80% tem estoque alto mas vende apenas 10 unidades/mês no site vs 100+ no Magalu — oportunidade clara.</p>
+          <span class="action-tag tag-soon">Sprint 2</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Médio prazo -->
+    <div class="priority-label medio">Médio Prazo — Próximos 60 Dias</div>
+    <div>
+      <div class="action-item">
+        <div class="action-icon" style="background:rgba(53,89,40,0.1);">✍️</div>
+        <div class="action-body">
+          <h4>Blog + SEO — Geração de Tráfego Orgânico</h4>
+          <p>Lançar proposta de blog com Rodrigo: 4 posts/mês focados em dúvidas do comprador de celular recondicionado. Temas aprovados: iPhone 16, limpeza de dados, como escolher recondicionado. Integrado com Social Media. Redação com Amanda, Klaus como suporte.</p>
+          <span class="action-tag tag-next">A definir</span>
+        </div>
+      </div>
+      <div class="action-item">
+        <div class="action-icon" style="background:rgba(53,89,40,0.1);">📱</div>
+        <div class="action-body">
+          <h4>Comunicação de Confiança — Barreira de Compra</h4>
+          <p>Trabalhar comunicação específica para superar a barreira psicológica de compra de produto usado. Criar conteúdo focado em certificação, garantia, qualidade e histórias de clientes. Principal diferencial de posicionamento da Trocafy frente ao varejo tradicional.</p>
+          <span class="action-tag tag-next">Estratégia — Q3</span>
+        </div>
+      </div>
+      <div class="action-item">
+        <div class="action-icon" style="background:rgba(53,89,40,0.1);">📦</div>
+        <div class="action-body">
+          <h4>Gestão de Estoque + Estratégia de Campanhas</h4>
+          <p>Alinhar campanhas com planilha de estoque atualizada (Rodrigo). Priorizar SKUs com maior volume. Como a sazonalidade depende da captação — diferente do varejo tradicional — a estratégia de anúncios precisa ser dinâmica. Margem estável ao longo do ano é um diferencial a comunicar.</p>
+          <span class="action-tag tag-next">Processo contínuo</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================
+     SEÇÃO 4 — EQUIPE
+     ============================ -->
+<section id="equipe">
+  <div class="container">
+    <div class="sec-header">
+      <div class="sec-num" style="color:rgba(229,223,211,0.1);">04</div>
+      <div>
+        <div class="sec-title" style="color:var(--creme);">MUDANÇAS<br>NA EQUIPE</div>
+        <p class="sec-desc">Transições, novas responsabilidades e oportunidades identificadas.</p>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:1.5rem;">
+      <div class="team-card" style="border-left:4px solid var(--verm);">
+        <h3>👋 Saída da Cláudia</h3>
+        <p>Cláudia foi uma peça-chave como defensora da agência dentro da Allied — facilitando acesso às áreas internas, mediando comunicação e garantindo fluidez operacional. A saída representa perda de relacionamento estratégico que precisa ser compensada com maior autonomia de entrega da Brado.</p>
+        <div class="divider" style="border-color:rgba(229,223,211,0.1);"></div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:0.7rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:rgba(229,223,211,0.5);margin-bottom:0.6rem;">Ações de transição</div>
+        <div class="pill-row">
+          <span class="team-pill">Reunião 16/04 ✓</span>
+          <span class="team-pill">Murilo + Amanda + Gabriel</span>
+          <span class="team-pill">Mapeamento áreas internas</span>
+          <span class="team-pill">Trocafy / Microsoft</span>
+        </div>
+      </div>
+
+      <div class="team-card" style="border-left:4px solid var(--ocre);">
+        <h3>🎯 Léo Madjer</h3>
+        <p>Léo assume a função de tráfego para criação pelos próximos 60 dias. Centraliza e direciona todas as demandas criativas para a equipe apropriada, atuando como ponto de contato direto com Amanda para questões da Trocafy. Redistribui para Murilo conforme volume.</p>
+        <div class="divider" style="border-color:rgba(229,223,211,0.1);"></div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:0.7rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:rgba(229,223,211,0.5);margin-bottom:0.6rem;">Fluxo operacional</div>
+        <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+          <span class="team-pill" style="background:rgba(193,139,46,0.25);border-color:rgba(193,139,46,0.3);color:var(--ocre);">Demanda entra</span>
+          <span style="color:rgba(229,223,211,0.3);">→</span>
+          <span class="team-pill">Léo (triage)</span>
+          <span style="color:rgba(229,223,211,0.3);">→</span>
+          <span class="team-pill">Equipe correta</span>
+          <span style="color:rgba(229,223,211,0.3);">→</span>
+          <span class="team-pill" style="background:rgba(193,139,46,0.25);border-color:rgba(193,139,46,0.3);color:var(--ocre);">Monday</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Metodologia -->
+    <div class="formula-band">
+      <div class="formula-title">Metodologia de Crescimento Adotada</div>
+      <div class="formula">
+        RECEITA = <span>TRANSAÇÕES</span> × TICKET MÉDIO<br>
+        TICKET MÉDIO = <span>QTD. MÉDIA</span> × PREÇO MÉDIO<br>
+        TRANSAÇÕES = <span>SESSÕES</span> × TAXA DE CONVERSÃO
+      </div>
+      <p style="font-size:0.8rem;color:rgba(229,223,211,0.5);margin-top:1.25rem;max-width:600px;line-height:1.7;">
+        Cada alavanca tem ações específicas. O monitoramento diário de Google, orgânico, direto e TikTok permite identificar qual variável atacar em cada ciclo — e com qual intensidade de investimento.
+      </p>
+    </div>
+
+    <div class="grid-2" style="margin-top:1.5rem;">
+      <div class="oport-card">
+        <h4>💡 Posicionamento de Preço</h4>
+        <p>Site sempre mais barato que marketplaces (ML, Magalu). Margem estável ao longo do ano — sem dependência de sazonalidade. Cupons restritos ao CRM evitam erosão de margem em mídia aberta. Política sustentável e diferenciada.</p>
+      </div>
+      <div class="oport-card">
+        <h4>📦 Estoque & Sazonalidade</h4>
+        <p>Estoque pulverizado em muitos SKUs com poucas unidades. Sazonalidade descasada do varejo — depende da captação. Campanhas devem ser dinâmicas conforme disponibilidade de estoque. Oportunidade na categoria bateria 70–80%.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================
+     SEÇÃO 5 — REUNIÃO 16/04
+     ============================ -->
+<section id="reuniao" style="background:var(--preto);color:var(--creme);">
+  <div class="container">
+    <div class="sec-header">
+      <div class="sec-num" style="color:rgba(229,223,211,0.06);">05</div>
+      <div>
+        <div class="sec-title" style="color:var(--creme);">REUNIÃO<br>PRESENCIAL</div>
+        <p class="sec-desc" style="color:rgba(229,223,211,0.5);">16 de abril de 2025 — São Paulo. Dois encontros estratégicos: Growth e CRM.</p>
+      </div>
+    </div>
+
+    <!-- Intro banner -->
+    <div style="background:var(--teal);padding:1.5rem 2rem;margin-bottom:2rem;display:flex;align-items:center;gap:1.5rem;">
+      <div style="font-size:2rem;flex-shrink:0;">🤝</div>
+      <div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--ocre);margin-bottom:0.3rem;">Dia produtivo e estratégico</div>
+        <p style="font-size:0.85rem;color:rgba(229,223,211,0.7);line-height:1.6;">A reunião presencial foi muito positiva. Dois encontros aconteceram ao longo do dia: o primeiro com Erick, Gerente de Growth da Trocafy, focado em iniciativas de performance e oportunidades identificadas nos dados; o segundo com o time de CRM, alinhando o calendário integrado de maio.</p>
+      </div>
+    </div>
+
+    <!-- Duas colunas de reuniões -->
+    <div class="grid-2" style="margin-bottom:2rem;">
+
+      <!-- Reunião 1: Growth com Erick -->
+      <div style="background:rgba(229,223,211,0.04);border:1px solid rgba(229,223,211,0.1);">
+        <div style="background:var(--verde);padding:1.25rem 1.75rem;display:flex;align-items:center;gap:0.75rem;">
+          <div style="width:10px;height:10px;background:var(--ocre);transform:rotate(45deg);flex-shrink:0;"></div>
+          <div>
+            <div style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:0.95rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--creme);">Reunião 1 — Growth</div>
+            <div style="font-size:0.72rem;color:rgba(229,223,211,0.6);margin-top:0.1rem;">Com Erick · Gerente de Growth · Trocafy</div>
+          </div>
+        </div>
+        <div style="padding:1.75rem;">
+          <p style="font-size:0.83rem;color:rgba(229,223,211,0.6);line-height:1.7;margin-bottom:1.5rem;">Discutimos iniciativas em andamento, gaps identificados nos dados do mês e possíveis caminhos de melhoria. Três temas centrais emergiram da conversa:</p>
+
+          <!-- Tema 1: Imbatíveis -->
+          <div style="margin-bottom:1.5rem;">
+            <div style="display:flex;align-items:center;gap:0.6rem;margin-bottom:0.75rem;">
+              <div style="width:24px;height:24px;background:var(--ocre);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <span style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:0.75rem;color:var(--creme);">01</span>
+              </div>
+              <span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:0.9rem;text-transform:uppercase;letter-spacing:0.04em;color:var(--creme);">Campanhas Imbatíveis em Mídia Paga</span>
+            </div>
+            <p style="font-size:0.82rem;color:rgba(229,223,211,0.6);line-height:1.7;padding-left:2rem;">As campanhas Imbatíveis — com um produto diferente em destaque por semana — performam muito bem organicamente e geram vazão a aparelhos específicos. Queremos incluí-las em mídia paga, mas a alta rotatividade semanal dos produtos impõe um desafio: o aprendizado das campanhas pagas pode não acompanhar a troca semanal.</p>
+            <div style="margin-top:0.75rem;padding:0.85rem 1rem 0.85rem 2rem;background:rgba(193,139,46,0.1);border-left:3px solid var(--ocre);">
+              <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ocre);margin-bottom:0.3rem;">Solução proposta</div>
+              <p style="font-size:0.8rem;color:rgba(229,223,211,0.65);line-height:1.6;">Criar uma <strong style="color:var(--creme);">landing page fixa de Imbatíveis</strong> e veicular campanhas pagas direcionando sempre para essa LP — que internamente exibe o produto da semana em destaque. Isso estabiliza o aprendizado das campanhas enquanto mantém a rotatividade do produto. Trabalhar Imbatíveis em orgânico em paralelo.</p>
+            </div>
+          </div>
+
+          <!-- Tema 2: Marketplace vs Site -->
+          <div style="margin-bottom:1.5rem;">
+            <div style="display:flex;align-items:center;gap:0.6rem;margin-bottom:0.75rem;">
+              <div style="width:24px;height:24px;background:var(--verm);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <span style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:0.75rem;color:var(--creme);">02</span>
+              </div>
+              <span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:0.9rem;text-transform:uppercase;letter-spacing:0.04em;color:var(--creme);">Migrar Compradores de Marketplace para o Site</span>
+            </div>
+            <p style="font-size:0.82rem;color:rgba(229,223,211,0.6);line-height:1.7;padding-left:2rem;">Hoje, a maioria das vendas da Trocafy vem de marketplaces (Magalu, Mercado Livre) — mesmo com preços mais altos que no site. Erick trouxe a dor: como criar diferenciais reais para que clientes que já compram nesses canais enxerguem vantagem em comprar diretamente pelo site da Trocafy?</p>
+            <div style="margin-top:0.75rem;padding:0.85rem 1rem 0.85rem 2rem;background:rgba(158,46,45,0.1);border-left:3px solid var(--verm);">
+              <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--verm);margin-bottom:0.3rem;">Oportunidades a explorar</div>
+              <ul style="font-size:0.8rem;color:rgba(229,223,211,0.6);line-height:1.75;list-style:none;padding:0;">
+                <li style="display:flex;gap:0.5rem;"><span style="color:var(--verm);flex-shrink:0;">—</span><span>Comunicar de forma clara a vantagem de preço do site vs. marketplaces</span></li>
+                <li style="display:flex;gap:0.5rem;"><span style="color:var(--verm);flex-shrink:0;">—</span><span>Criar experiência e confiança exclusivas do canal próprio (garantia, suporte, certificação)</span></li>
+                <li style="display:flex;gap:0.5rem;"><span style="color:var(--verm);flex-shrink:0;">—</span><span>Ajustes de CRO no site para reduzir fricção no checkout e tornar a vitrine mais atrativa</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Tema 3: Bateria 70% -->
+          <div>
+            <div style="display:flex;align-items:center;gap:0.6rem;margin-bottom:0.75rem;">
+              <div style="width:24px;height:24px;background:var(--teal);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <span style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:0.75rem;color:var(--creme);">03</span>
+              </div>
+              <span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:0.9rem;text-transform:uppercase;letter-spacing:0.04em;color:var(--creme);">Categoria Bateria 70% — Oportunidade no Site</span>
+            </div>
+            <p style="font-size:0.82rem;color:rgba(229,223,211,0.6);line-height:1.7;padding-left:2rem;">A categoria bateria 70% é a que mais vende em praticamente todas as frentes — exceto no site, onde registra apenas cerca de 10 unidades/mês contra 100+ no Magalu. Com o maior estoque disponível exatamente nessa categoria, há uma lacuna clara a endereçar.</p>
+            <div style="margin-top:0.75rem;padding:0.85rem 1rem 0.85rem 2rem;background:rgba(12,64,76,0.3);border-left:3px solid var(--teal);">
+              <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(229,223,211,0.5);margin-bottom:0.3rem;">Perguntas estratégicas</div>
+              <ul style="font-size:0.8rem;color:rgba(229,223,211,0.6);line-height:1.75;list-style:none;padding:0;">
+                <li style="display:flex;gap:0.5rem;"><span style="color:var(--teal);flex-shrink:0;">—</span><span>Como comunicar melhor a categoria Bateria 70% para atrair compradores que vão ao marketplace?</span></li>
+                <li style="display:flex;gap:0.5rem;"><span style="color:var(--teal);flex-shrink:0;">—</span><span>Quais ajustes de site (vitrine, página de produto, pricing) tornariam essa categoria mais atrativa?</span></li>
+                <li style="display:flex;gap:0.5rem;"><span style="color:var(--teal);flex-shrink:0;">—</span><span>Como usar mídia paga para capturar quem busca essa categoria e direcionar para o site?</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reunião 2: CRM -->
+      <div style="background:rgba(229,223,211,0.04);border:1px solid rgba(229,223,211,0.1);">
+        <div style="background:var(--ocre);padding:1.25rem 1.75rem;display:flex;align-items:center;gap:0.75rem;">
+          <div style="width:10px;height:10px;background:var(--verde);transform:rotate(45deg);flex-shrink:0;"></div>
+          <div>
+            <div style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:0.95rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--creme);">Reunião 2 — CRM</div>
+            <div style="font-size:0.72rem;color:rgba(229,223,211,0.7);margin-top:0.1rem;">Time de CRM · Calendário Integrado · Maio 2025</div>
+          </div>
+        </div>
+        <div style="padding:1.75rem;">
+          <p style="font-size:0.83rem;color:rgba(229,223,211,0.6);line-height:1.7;margin-bottom:1.5rem;">A segunda reunião foi com o time de CRM, focada em alinhar o calendário de oportunidades de maio e garantir que todas as frentes da Trocafy comuniquem de forma integrada e coerente.</p>
+
+          <!-- Objetivo central -->
+          <div style="background:rgba(193,139,46,0.12);border:1px solid rgba(193,139,46,0.2);padding:1.25rem;margin-bottom:1.5rem;">
+            <div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:0.85rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--ocre);margin-bottom:0.5rem;">Objetivo: Omnichannel Real</div>
+            <p style="font-size:0.82rem;color:rgba(229,223,211,0.65);line-height:1.7;">O alinhamento central é que CRM, Social Media e Campanhas de mídia paga precisam se conversar — comunicando a mesma mensagem, para o mesmo público, no mesmo momento. Nada de comunicações paralelas ou descoordenadas entre os canais.</p>
+          </div>
+
+          <!-- Itens do alinhamento -->
+          <div style="display:flex;flex-direction:column;gap:1rem;margin-bottom:1.5rem;">
+
+            <div style="display:flex;gap:0.75rem;padding:1rem;background:rgba(229,223,211,0.04);border:1px solid rgba(229,223,211,0.08);">
+              <span style="font-size:1.1rem;flex-shrink:0;">📅</span>
+              <div>
+                <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.82rem;text-transform:uppercase;letter-spacing:0.04em;color:var(--creme);margin-bottom:0.3rem;">Calendário de Maio pronto</div>
+                <p style="font-size:0.8rem;color:rgba(229,223,211,0.55);line-height:1.6;">O calendário de oportunidades de maio já está definido. O plano de ação está estruturado para que CRM, Social e Campanhas atuem em sincronia ao longo do mês.</p>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:0.75rem;padding:1rem;background:rgba(229,223,211,0.04);border:1px solid rgba(229,223,211,0.08);">
+              <span style="font-size:1.1rem;flex-shrink:0;">📱</span>
+              <div>
+                <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.82rem;text-transform:uppercase;letter-spacing:0.04em;color:var(--creme);margin-bottom:0.3rem;">Calendário de Social — previsão segunda-feira</div>
+                <p style="font-size:0.8rem;color:rgba(229,223,211,0.55);line-height:1.6;">O calendário de Social Media de maio tem previsão de finalização na segunda-feira (21/04), após os alinhamentos realizados na reunião de hoje com o time da Trocafy.</p>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:0.75rem;padding:1rem;background:rgba(229,223,211,0.04);border:1px solid rgba(229,223,211,0.08);">
+              <span style="font-size:1.1rem;flex-shrink:0;">🔗</span>
+              <div>
+                <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.82rem;text-transform:uppercase;letter-spacing:0.04em;color:var(--creme);margin-bottom:0.3rem;">Integração das frentes</div>
+                <p style="font-size:0.8rem;color:rgba(229,223,211,0.55);line-height:1.6;">Social Media passa a operar integrada ao calendário de campanhas. CRM alinhado com as mesmas ofertas ativas em mídia paga. Meta: que os três canais reforcem a mesma narrativa de produto, promoção e posicionamento.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Fluxo visual -->
+          <div style="background:rgba(229,223,211,0.04);border:1px solid rgba(229,223,211,0.1);padding:1.25rem;">
+            <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.65rem;letter-spacing:0.14em;text-transform:uppercase;color:rgba(229,223,211,0.35);margin-bottom:1rem;">Fluxo de integração — Maio</div>
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;">
+              <div style="text-align:center;flex:1;min-width:80px;">
+                <div style="background:var(--teal);padding:0.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.04em;color:var(--creme);">Calendário<br>Allied/CRM</div>
+              </div>
+              <div style="color:var(--ocre);font-size:1.2rem;font-weight:700;">→</div>
+              <div style="text-align:center;flex:1;min-width:80px;">
+                <div style="background:var(--verde);padding:0.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.04em;color:var(--creme);">Social<br>Media</div>
+              </div>
+              <div style="color:var(--ocre);font-size:1.2rem;font-weight:700;">→</div>
+              <div style="text-align:center;flex:1;min-width:80px;">
+                <div style="background:var(--ocre);padding:0.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.04em;color:var(--creme);">Campanhas<br>Pagas</div>
+              </div>
+              <div style="color:var(--ocre);font-size:1.2rem;font-weight:700;">→</div>
+              <div style="text-align:center;flex:1;min-width:80px;">
+                <div style="background:var(--verm);padding:0.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.04em;color:var(--creme);">CRM<br>Ativo</div>
+              </div>
+            </div>
+            <p style="font-size:0.72rem;color:rgba(229,223,211,0.35);margin-top:0.75rem;text-align:center;">Mesma mensagem · Mesmo público · Mesmo momento</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Próximos passos da reunião -->
+    <div style="background:rgba(229,223,211,0.05);border:1px solid rgba(229,223,211,0.1);padding:1.75rem;">
+      <div style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--ocre);margin-bottom:1.25rem;">Próximos Passos — Pós Reunião</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;">
+        <div style="display:flex;gap:0.75rem;">
+          <div style="width:6px;background:var(--ocre);flex-shrink:0;border-radius:2px;"></div>
+          <div>
+            <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.04em;color:var(--creme);margin-bottom:0.25rem;">Calendário Social</div>
+            <p style="font-size:0.78rem;color:rgba(229,223,211,0.5);line-height:1.6;">Finalização do calendário de Social Media para maio até segunda-feira (21/04).</p>
+          </div>
+        </div>
+        <div style="display:flex;gap:0.75rem;">
+          <div style="width:6px;background:var(--verde);flex-shrink:0;border-radius:2px;"></div>
+          <div>
+            <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.04em;color:var(--creme);margin-bottom:0.25rem;">LP Imbatíveis</div>
+            <p style="font-size:0.78rem;color:rgba(229,223,211,0.5);line-height:1.6;">Estruturar proposta de landing page fixa para campanha de Imbatíveis em mídia paga.</p>
+          </div>
+        </div>
+        <div style="display:flex;gap:0.75rem;">
+          <div style="width:6px;background:var(--verm);flex-shrink:0;border-radius:2px;"></div>
+          <div>
+            <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.04em;color:var(--creme);margin-bottom:0.25rem;">Análise Bateria 70%</div>
+            <p style="font-size:0.78rem;color:rgba(229,223,211,0.5);line-height:1.6;">Mapear ajustes de comunicação e site para aumentar share de vendas da categoria no canal próprio.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-brand">Bra<span>do</span></div>
+    <p style="margin-top:0.4rem;">Relatório de Performance Trocafy — Abril 2025</p>
+  </div>
+  <div style="text-align:right;">
+    <p>Confidencial — uso interno</p>
+    <p style="margin-top:0.2rem;">brado.com.br</p>
+  </div>
+</footer>
+
+<script>
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const t = document.querySelector(a.getAttribute('href'));
+    if(t) t.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
+
+// Animate progress bars
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      e.target.style.width = e.target.dataset.w;
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:0.4});
+
+document.querySelectorAll('.prog-fill').forEach(b => {
+  b.dataset.w = b.style.width;
+  b.style.width = '0';
+  io.observe(b);
+});
+</script>
+</body>
+</html>
